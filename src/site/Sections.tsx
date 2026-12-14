@@ -1,146 +1,319 @@
-import { useLang } from '@/hooks/useLang';
-import { waLink, WhatsAppIcon } from './icons';
-import { socials } from './socials';
+import { useState, type FormEvent } from 'react';
+import {
+  ACADEMY,
+  CONTACT,
+  FAQ,
+  FOUNDER,
+  GOVERNORATES,
+  LINKS,
+  SOCIALS,
+  TRUST,
+  WA_MESSAGES,
+  waLink,
+} from '@/data/landingData';
+import { CheckIcon, LogoMark, WhatsAppIcon } from './icons';
+import { socialIcons } from './socials';
 
-const ACADEMY_URL = 'https://baghdad-future-ai-academy.vercel.app';
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-export function Statement() {
-  const { t } = useLang();
+// ─── 3. Trust bar ───────────────────────────────────────────────────────────
+export function TrustBar() {
   return (
-    <section className="hf-statement">
-      <div className="hf-wrap">
-        <p>
-          {t('الزبون العراقي يكتب «شكد التوصيل؟» و«بعدكم فاتحين؟». ', 'Iraqi customers write the way they talk. ')}
-          <span>{t(
-            'لهذا نبني برمجيات تفهمه كما هو، بلهجته وبالدينار العراقي، وتعمل حتى وأنت نايم.',
-            'So we build software that understands them as they are, in their dialect and in Iraqi dinar, and keeps working while you sleep.'
-          )}</span>
+    <section className="bf-trust" aria-labelledby="bf-trust-title">
+      <div className="bf-wrap">
+        <h2 id="bf-trust-title">{TRUST.title}</h2>
+        <ul className="bf-chips">
+          {TRUST.clients.map(c => <li key={c} className="bf-chip">{c}</li>)}
+          <li className="bf-chip bf-chip-accent">{TRUST.founded}</li>
+        </ul>
+        <p className="bf-offer">{TRUST.offer}</p>
+        <p className="bf-payments">
+          <span>دفع محلي مرن:</span>
+          {TRUST.payments.map((p, i) => (
+            <span key={p}>{i > 0 && <i aria-hidden="true">•</i>}{p}</span>
+          ))}
         </p>
       </div>
     </section>
   );
 }
 
-export function Services() {
-  const { t, lang } = useLang();
-  return (
-    <section className="hf-sec hf-svc" id="services">
-      <div className="hf-wrap">
-        <span className="hf-svc-lab">{t('الخدمات: وحين تحتاج شيئاً خاصاً بك', 'Services: when you need something of your own')}</span>
-        {lang === 'ar' ? (
-          <p>نبني <b>المواقع والتطبيقات</b>، و<b>أنظمة إدارة الأعمال</b> التي تربط فروعك ومخازنك وحساباتك، و<b>المساعدات الذكية</b> التي ترد على واتساب، و<b>المتاجر الإلكترونية</b>، و<b>أنظمة الحضور بالبصمة</b>، ثم نشغّل <b>حملاتك على السوشل ميديا</b> حتى يعرف الناس بها.</p>
-        ) : (
-          <p>We build <b>websites and apps</b>, <b>business systems</b> that connect your branches, stock and accounts, <b>AI assistants</b> that answer on WhatsApp, <b>online stores</b> and <b>biometric attendance</b>, then run your <b>social media campaigns</b> so people find you.</p>
-        )}
-      </div>
-    </section>
-  );
-}
+// ─── 5. Done-for-you onboarding ─────────────────────────────────────────────
+const STEPS = [
+  { title: 'دز لنا تفاصيل شغلك على واتساب', body: 'قائمة بـ 5 منتجات، أو قائمة أسعار، أو طبيعة عيادتك أو مكتبك. بس هذا.' },
+  { title: 'نربطه ونجهزه لك خلال 24 ساعة', body: 'فريقنا يبرمج الردود والنظام عنك، بدون أي تعب تقني منك.' },
+  { title: 'جرّب بنفسك 3 أيام قبل الدفع', body: 'شوف النظام يشتغل ويا زبائنك فعلياً، وإذا عجبك اشترك.' },
+];
 
-export function Academy() {
-  const { t } = useLang();
-  const lectures = [
-    t('مقدمة في الذكاء الاصطناعي واستخدام ChatGPT', 'Intro to AI and using ChatGPT'),
-    t('هندسة الأوامر وكتابة طلبات دقيقة', 'Prompt engineering'),
-    t('صناعة الصور والفيديو بالذكاء الاصطناعي', 'Images and video with AI'),
-    t('بناء موقع بمساعدة الذكاء الاصطناعي', 'Building a website with AI'),
-    t('بناء مساعد ذكي بسيط', 'Building a simple AI assistant'),
-    t('مشروعك الختامي ومناقشته', 'Your final project'),
-  ];
+export function Onboarding() {
   return (
-    <section className="hf-academy" id="academy">
-      <div className="hf-wrap hf-ac-grid">
-        <div>
-          <h2>{t('أكاديمية بغداد المستقبل تعلّم شباب العراق الذكاء الاصطناعي مجاناً', 'Baghdad Future AI Academy teaches young Iraqis AI, for free')}</h2>
-          <p>{t(
-            'دورة مباشرة عبر Google Meet، من أول سؤال تكتبه لـ ChatGPT إلى مشروع حقيقي تبنيه بنفسك. لا تحتاج أي خبرة برمجية.',
-            'A live course on Google Meet, from your first ChatGPT question to a real project you build yourself. No coding experience needed.'
-          )}</p>
-          <a className="hf-btn hf-btn-ink" href={ACADEMY_URL} target="_blank" rel="noreferrer">{t('سجّل في الدفعة الأولى', 'Join the first cohort')}</a>
-          <div className="hf-ac-note">
-            <span><strong>50</strong>{t('مقعداً في الدفعة الأولى', 'seats in the first cohort')}</span>
-            <span><strong>{t('مجانية', 'Free')}</strong>{t('بدون أي رسوم', 'no fees at all')}</span>
-          </div>
-        </div>
-        <ol className="hf-seq" aria-label={t('المحاضرات', 'Lectures')}>
-          {lectures.map(l => <li key={l}>{l}</li>)}
+    <section className="bf-sec bf-sec-alt" id="how" aria-labelledby="bf-how-title">
+      <div className="bf-wrap">
+        <header className="bf-sec-head">
+          <span className="bf-eyebrow">بدون تسجيل وبدون إعداد</span>
+          <h2 id="bf-how-title">ما عندك وقت للتسجيل والإعداد؟ إحنا نجهزلك كلشي مجاناً</h2>
+        </header>
+        <ol className="bf-steps">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="bf-step">
+              <span className="bf-step-n" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-export function Socials() {
-  return (
-    <div className="hf-socials">
-      {socials.map(s => (
-        <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label}>{s.svg}</a>
-      ))}
-    </div>
-  );
-}
-
-export function Contact() {
-  const { t } = useLang();
-  return (
-    <section className="hf-contact" id="contact">
-      <div className="hf-wrap">
-        <h2>{t('احكِ لنا عن عملك.', 'Tell us about your business.')}</h2>
-        <div className="hf-contact-row">
-          <p>{t('استشارة أولى مجانية على واتساب، ونرد خلال يوم عمل. وتابع جديدنا على منصات التواصل.', 'Your first consultation on WhatsApp is free, and we reply within one working day. Follow our news on social media.')}</p>
-          <a className="hf-btn hf-btn-wa" href={waLink(t('مرحباً بغداد المستقبل، أريد استشارة لمشروعي', 'Hello Baghdad Future AI, I would like a consultation'))} target="_blank" rel="noreferrer">
-            <WhatsAppIcon />{t('راسلنا على واتساب', 'Message us on WhatsApp')}
+        <div className="bf-center">
+          <a className="bf-btn bf-btn-wa bf-btn-lg" href={waLink(WA_MESSAGES.doneForYou)} {...ext}>
+            <WhatsAppIcon />دز تفاصيل شغلك هسه
           </a>
         </div>
-        <div style={{ marginTop: 28 }}><Socials /></div>
       </div>
     </section>
   );
 }
 
-export function Footer() {
-  const { t } = useLang();
-  const links = [
-    { href: '#about', label: t('من نحن', 'About') },
-    { href: '#work', label: t('أعمالنا', 'Work') },
-    { href: '#services', label: t('الخدمات', 'Services') },
-    { href: '#academy', label: t('الأكاديمية', 'Academy') },
-  ];
+// ─── 6. Founder ─────────────────────────────────────────────────────────────
+export function Founder() {
   return (
-    <footer className="hf-footer">
-      <div className="hf-wrap">
-        <div className="hf-foot-grid">
+    <section className="bf-sec" id="founder" aria-labelledby="bf-founder-title">
+      <div className="bf-wrap bf-founder">
+        <div className="bf-founder-photo">
+          {FOUNDER.photo
+            ? <img src={FOUNDER.photo} alt={FOUNDER.name} loading="lazy" decoding="async" width="480" height="560" />
+            : <span aria-hidden="true">س</span>}
+        </div>
+        <div>
+          <span className="bf-eyebrow">من بغداد، مو موقع مجهول</span>
+          <h2 id="bf-founder-title">تشتغل ويا فريق عراقي حقيقي في بغداد، مو موقع مجهول</h2>
+          <p className="bf-founder-name"><strong>{FOUNDER.name}</strong> — {FOUNDER.role}</p>
+          {FOUNDER.story.map(s => <p key={s} className="bf-founder-story">{s}</p>)}
+          <ul className="bf-founder-facts">
+            <li>
+              <span>العنوان</span>
+              {CONTACT.mapsUrl
+                ? <a href={CONTACT.mapsUrl} {...ext}>{CONTACT.address || 'بغداد، العراق'}</a>
+                : <>{CONTACT.address || 'بغداد، العراق'}</>}
+            </li>
+            {CONTACT.phone && (
+              <li><span>الهاتف</span><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} dir="ltr">{CONTACT.phone}</a></li>
+            )}
+            <li><span>التأسيس</span>2023</li>
+          </ul>
+          <div className="bf-founder-acts">
+            <a className="bf-btn bf-btn-wa" href={waLink(WA_MESSAGES.founder)} {...ext}><WhatsAppIcon />احجي ويانا مباشرة</a>
+            <a className="bf-btn bf-btn-ghost" href={LINKS.founderFacebook} {...ext}>صفحة كابتن سعد على فيسبوك</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── 7. Academy ─────────────────────────────────────────────────────────────
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+export function Academy() {
+  const [status, setStatus] = useState<Status>('idle');
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const data = {
+      name: String(f.get('name') || '').trim(),
+      governorate: String(f.get('governorate') || ''),
+      whatsapp: String(f.get('whatsapp') || '').trim(),
+      goal: String(f.get('goal') || '').trim(),
+    };
+
+    if (ACADEMY.formEndpoint) {
+      setStatus('sending');
+      try {
+        const r = await fetch(ACADEMY.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, source: 'baghdad-future-ai.my' }),
+        });
+        if (!r.ok) throw new Error(String(r.status));
+        setStatus('sent');
+      } catch {
+        setStatus('error');
+      }
+      return;
+    }
+
+    if (ACADEMY.whatsApp) {
+      const msg = [
+        'السلام عليكم، أريد أسجل بورشة أكاديمية بغداد المستقبل المجانية (6 أيام).',
+        `الاسم: ${data.name}`,
+        `المحافظة: ${data.governorate}`,
+        `رقم الواتساب: ${data.whatsapp}`,
+        `هدفي من الورشة: ${data.goal || '—'}`,
+      ].join('\n');
+      window.open(waLink(msg, ACADEMY.whatsApp), '_blank', 'noopener');
+      setStatus('sent');
+      return;
+    }
+
+    // No endpoint or academy WhatsApp configured yet: continue on the academy site.
+    window.open(ACADEMY.siteUrl, '_blank', 'noopener');
+    setStatus('sent');
+  };
+
+  return (
+    <section className="bf-academy" id="academy" aria-labelledby="bf-academy-title">
+      <div className="bf-wrap bf-academy-grid">
+        <div>
+          <span className="bf-pill bf-pill-gold">{ACADEMY.seats} مقعداً فقط لكل دفعة • شهادة إتمام</span>
+          <h2 id="bf-academy-title">أكاديمية بغداد المستقبل: ورشة تطبيقية مجانية ({ACADEMY.days} أيام أونلاين)</h2>
+          <p>
+            ما راح تدرس نظريات مملة. خلال {ACADEMY.days} أيام تطبيق عملي مباشر، تتعلم شلون تستخدم الذكاء الاصطناعي
+            لصناعة الإعلانات، أتمتة ردود واتساب، وبناء مشاريع وخدمات تقدر تقدمها للسوق العراقي.
+          </p>
+          <ul className="bf-checks">
+            <li><CheckIcon />صناعة إعلانات وصور وفيديو بالذكاء الاصطناعي</li>
+            <li><CheckIcon />أتمتة ردود واتساب لمشروعك أو لزبائنك</li>
+            <li><CheckIcon />بناء خدمة تقدر تبيعها بالسوق العراقي</li>
+          </ul>
+          <p className="bf-academy-note">هذا القسم للتعلّم فقط، وتسجيله منفصل عن مبيعات الأنظمة.</p>
+        </div>
+
+        <form className="bf-form" onSubmit={onSubmit} aria-labelledby="bf-form-title">
+          <h3 id="bf-form-title">احجز مقعدك بالدفعة الجاية</h3>
+          {status === 'sent' ? (
+            <div className="bf-form-done" role="status">
+              <p><strong>وصل طلبك 🎉</strong></p>
+              <p>راح نتواصل وياك على الواتساب قبل بداية الدفعة.</p>
+              {ACADEMY.telegramUrl && <a className="bf-btn bf-btn-ghost" href={ACADEMY.telegramUrl} {...ext}>انضم لقناة الأكاديمية على تيليغرام</a>}
+            </div>
+          ) : (
+            <>
+              <label>
+                <span>الاسم الكامل</span>
+                <input name="name" required autoComplete="name" maxLength={80} />
+              </label>
+              <label>
+                <span>المحافظة</span>
+                <select name="governorate" required defaultValue="">
+                  <option value="" disabled>اختر محافظتك</option>
+                  {GOVERNORATES.map(g => <option key={g}>{g}</option>)}
+                </select>
+              </label>
+              <label>
+                <span>رقم الواتساب</span>
+                <input
+                  name="whatsapp"
+                  required
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  dir="ltr"
+                  placeholder="07XX XXX XXXX"
+                  pattern="[+0-9 ]{10,16}"
+                  title="اكتب رقم الواتساب بالأرقام، مثل 07XXXXXXXXX"
+                />
+              </label>
+              <label>
+                <span>هدفك من الورشة</span>
+                <textarea name="goal" rows={3} maxLength={300} placeholder="مثلاً: أريد أسوي إعلانات لمشروعي، أو أشتغل فريلانسر" />
+              </label>
+              <button className="bf-btn bf-btn-gold bf-btn-block" type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'جاري الإرسال…' : 'سجّلني بالورشة المجانية'}
+              </button>
+              {status === 'error' && <p className="bf-form-err" role="alert">صار خطأ بالإرسال. جرّب مرة ثانية بعد شوية.</p>}
+            </>
+          )}
+        </form>
+      </div>
+    </section>
+  );
+}
+
+// ─── 8. FAQ ─────────────────────────────────────────────────────────────────
+export function Faq() {
+  return (
+    <section className="bf-sec bf-sec-alt" id="faq" aria-labelledby="bf-faq-title">
+      <div className="bf-wrap bf-narrow">
+        <header className="bf-sec-head">
+          <span className="bf-eyebrow">قبل ما تسأل</span>
+          <h2 id="bf-faq-title">أسئلة أصحاب الشغل العراقيين</h2>
+        </header>
+        <div className="bf-faq">
+          {FAQ.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <div className="bf-center">
+          <a className="bf-btn bf-btn-wa" href={waLink('السلام عليكم، عندي سؤال عن أنظمتكم:')} {...ext}>
+            <WhatsAppIcon />عندك سؤال ثاني؟ اسألنا على واتساب
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── 9. Footer & mobile bar ─────────────────────────────────────────────────
+export function Footer() {
+  const academyContact = ACADEMY.telegramUrl || (ACADEMY.whatsApp ? waLink('السلام عليكم، استفسار عن الأكاديمية', ACADEMY.whatsApp) : ACADEMY.siteUrl);
+  return (
+    <footer className="bf-footer">
+      <div className="bf-wrap">
+        <div className="bf-foot-grid">
           <div>
-            <h3>{t('بغداد المستقبل AI', 'Baghdad Future AI')}</h3>
-            <p>{t('منصات وأنظمة ذكاء اصطناعي صُنعت في بغداد لأعمال العراق والخليج.', 'Platforms and AI systems made in Baghdad for businesses in Iraq and the Gulf.')}</p>
+            <a className="bf-logo" href="#top"><LogoMark /><span>بغداد المستقبل <b>AI</b></span></a>
+            <p>أنظمة ذكاء اصطناعي ومنصات جاهزة صُنعت في بغداد لأصحاب الشغل في العراق والخليج: ترد على زبائنك، ترتب مكتبك، وتدير مؤسستك.</p>
+            <div className="bf-socials">
+              {SOCIALS.map(s => (
+                <a key={s.label} href={s.href} {...ext} aria-label={s.label} title={s.label}>{socialIcons[s.label]}</a>
+              ))}
+            </div>
           </div>
           <div>
-            <h3>{t('الموقع', 'Site')}</h3>
-            <ul className="hf-foot-links">{links.map(l => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
+            <h3>روابط سريعة</h3>
+            <ul>
+              <li><a href="#systems">الأنظمة الجاهزة</a></li>
+              <li><a href="#work">أعمالنا</a></li>
+              <li><a href="#academy">الأكاديمية المجانية</a></li>
+              <li><a href="#founder">عن المؤسس</a></li>
+              <li><a href="#faq">الأسئلة الشائعة</a></li>
+            </ul>
           </div>
           <div>
-            <h3>{t('تواصل', 'Contact')}</h3>
-            <ul className="hf-foot-links">
-              <li><a href={waLink(t('مرحباً بغداد المستقبل', 'Hello Baghdad Future AI'))} target="_blank" rel="noreferrer">{t('واتساب', 'WhatsApp')}</a></li>
-              <li><a href={ACADEMY_URL} target="_blank" rel="noreferrer">{t('الأكاديمية', 'Academy')}</a></li>
-              <li>{t('بغداد، العراق', 'Baghdad, Iraq')}</li>
+            <h3>المبيعات والأنظمة</h3>
+            <ul>
+              <li><a href={waLink(WA_MESSAGES.general)} {...ext}>واتساب المبيعات</a></li>
+              {CONTACT.phone && <li><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} dir="ltr">{CONTACT.phone}</a></li>}
+              <li><a href={LINKS.wakeelSite} {...ext}>موقع وكيل</a></li>
+              <li><a href={LINKS.virtualHQ} {...ext}>المقر الافتراضي</a></li>
+              <li>{CONTACT.address || 'بغداد، العراق'}</li>
+            </ul>
+          </div>
+          <div>
+            <h3>الأكاديمية</h3>
+            <ul>
+              <li><a href="#academy">التسجيل بالورشة المجانية</a></li>
+              <li><a href={academyContact} {...ext}>تواصل الأكاديمية</a></li>
             </ul>
           </div>
         </div>
-        <div className="hf-foot-bottom">
-          <span>© 2026 Baghdad Future AI</span>
-          <span>{t('جميع الحقوق محفوظة', 'All rights reserved')}</span>
+        <div className="bf-foot-bottom">
+          <span>© 2026 بغداد المستقبل للذكاء الاصطناعي</span>
+          <span><a href={LINKS.privacy}>سياسة الخصوصية</a> • <a href={LINKS.terms}>الشروط والأحكام</a></span>
         </div>
       </div>
     </footer>
   );
 }
 
-export function WhatsAppFab() {
-  const { t } = useLang();
+export function MobileBar() {
   return (
-    <a className="hf-fab" href={waLink(t('مرحباً بغداد المستقبل', 'Hello Baghdad Future AI'))} target="_blank" rel="noreferrer" aria-label={t('راسلنا على واتساب', 'Message us on WhatsApp')}>
-      <WhatsAppIcon />
-    </a>
+    <div className="bf-mobile-bar">
+      <a className="bf-btn bf-btn-wa bf-btn-block" href={waLink(WA_MESSAGES.general)} {...ext}>
+        <WhatsAppIcon />جرّب الآن على واتساب
+      </a>
+    </div>
   );
 }
