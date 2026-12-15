@@ -11,34 +11,42 @@ import {
   WA_MESSAGES,
   waLink,
 } from '@/data/landingData';
+import {
+  Award, BadgeCheck, Banknote, Building2, CalendarDays, GraduationCap, Headphones, MapPin,
+  MessageCircle, Phone, Rocket, Smartphone, Users, Wallet, Wrench, type LucideIcon,
+} from 'lucide-react';
 import { CheckIcon, LogoMark, WhatsAppIcon } from './icons';
 import { socialIcons } from './socials';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 // ─── 3. Trust bar ───────────────────────────────────────────────────────────
+const PAY_ICONS: LucideIcon[] = [Smartphone, Wallet, Banknote, Headphones];
 export function TrustBar() {
   return (
     <section className="bf-trust" aria-labelledby="bf-trust-title">
-      <div className="bf-wrap">
+      <div className="bf-wrap" data-reveal>
         <h2 id="bf-trust-title">{TRUST.title}</h2>
         <ul className="bf-chips">
-          {TRUST.clients.map(c => <li key={c} className="bf-chip">{c}</li>)}
-          <li className="bf-chip bf-chip-accent">{TRUST.founded}</li>
+          {TRUST.clients.map(c => <li key={c} className="bf-chip"><Building2 aria-hidden="true" />{c}</li>)}
+          <li className="bf-chip bf-chip-accent"><MapPin aria-hidden="true" />{TRUST.founded}</li>
         </ul>
-        <p className="bf-offer">{TRUST.offer}</p>
-        <p className="bf-payments">
-          <span>دفع محلي مرن:</span>
-          {TRUST.payments.map((p, i) => (
-            <span key={p}>{i > 0 && <i aria-hidden="true">•</i>}{p}</span>
-          ))}
-        </p>
+        <p className="bf-offer"><BadgeCheck aria-hidden="true" />{TRUST.offer}</p>
+        <ul className="bf-payments" aria-label="طرق الدفع والدعم">
+          <li className="bf-payments-lab">دفع محلي مرن:</li>
+          {TRUST.payments.map((p, i) => {
+            const Icon = PAY_ICONS[i] ?? Wallet;
+            return <li key={p}><Icon aria-hidden="true" />{p}</li>;
+          })}
+        </ul>
       </div>
     </section>
   );
 }
 
 // ─── 5. Done-for-you onboarding ─────────────────────────────────────────────
+const STEP_ICONS: LucideIcon[] = [MessageCircle, Wrench, Rocket];
+
 const STEPS = [
   { title: 'دز لنا تفاصيل شغلك على واتساب', body: 'قائمة بـ 5 منتجات، أو قائمة أسعار، أو طبيعة عيادتك أو مكتبك. بس هذا.' },
   { title: 'نربطه ونجهزه لك خلال 24 ساعة', body: 'فريقنا يبرمج الردود والنظام عنك، بدون أي تعب تقني منك.' },
@@ -49,14 +57,14 @@ export function Onboarding() {
   return (
     <section className="bf-sec bf-sec-alt" id="how" aria-labelledby="bf-how-title">
       <div className="bf-wrap">
-        <header className="bf-sec-head">
+        <header className="bf-sec-head" data-reveal>
           <span className="bf-eyebrow">بدون تسجيل وبدون إعداد</span>
           <h2 id="bf-how-title">ما عندك وقت للتسجيل والإعداد؟ إحنا نجهزلك كلشي مجاناً</h2>
         </header>
         <ol className="bf-steps">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="bf-step">
-              <span className="bf-step-n" aria-hidden="true">{i + 1}</span>
+            <li key={s.title} className="bf-step" data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
+              <span className="bf-step-n" aria-hidden="true">{(() => { const Icon = STEP_ICONS[i]; return <Icon />; })()}<b>{i + 1}</b></span>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </li>
@@ -76,11 +84,13 @@ export function Onboarding() {
 export function Founder() {
   return (
     <section className="bf-sec" id="founder" aria-labelledby="bf-founder-title">
-      <div className="bf-wrap bf-founder">
+      <div className="bf-wrap">
+      <div className="bf-founder" data-reveal>
         <div className="bf-founder-photo">
           {FOUNDER.photo
             ? <img src={FOUNDER.photo} alt={FOUNDER.name} loading="lazy" decoding="async" width="480" height="560" />
             : <span aria-hidden="true">س</span>}
+          <em className="bf-founder-tag"><MapPin aria-hidden="true" />بغداد، العراق</em>
         </div>
         <div>
           <span className="bf-eyebrow">من بغداد، مو موقع مجهول</span>
@@ -89,21 +99,22 @@ export function Founder() {
           {FOUNDER.story.map(s => <p key={s} className="bf-founder-story">{s}</p>)}
           <ul className="bf-founder-facts">
             <li>
-              <span>العنوان</span>
+              <MapPin aria-hidden="true" /><span>العنوان</span>
               {CONTACT.mapsUrl
                 ? <a href={CONTACT.mapsUrl} {...ext}>{CONTACT.address || 'بغداد، العراق'}</a>
                 : <>{CONTACT.address || 'بغداد، العراق'}</>}
             </li>
             {CONTACT.phone && (
-              <li><span>الهاتف</span><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} dir="ltr">{CONTACT.phone}</a></li>
+              <li><Phone aria-hidden="true" /><span>الهاتف</span><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} dir="ltr">{CONTACT.phone}</a></li>
             )}
-            <li><span>التأسيس</span>2023</li>
+            <li><CalendarDays aria-hidden="true" /><span>التأسيس</span>2023</li>
           </ul>
           <div className="bf-founder-acts">
             <a className="bf-btn bf-btn-wa" href={waLink(WA_MESSAGES.founder)} {...ext}><WhatsAppIcon />احجي ويانا مباشرة</a>
             <a className="bf-btn bf-btn-ghost" href={LINKS.founderFacebook} {...ext}>صفحة كابتن سعد على فيسبوك</a>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
@@ -161,9 +172,9 @@ export function Academy() {
 
   return (
     <section className="bf-academy" id="academy" aria-labelledby="bf-academy-title">
-      <div className="bf-wrap bf-academy-grid">
+      <div className="bf-wrap bf-academy-grid" data-reveal>
         <div>
-          <span className="bf-pill bf-pill-gold">{ACADEMY.seats} مقعداً فقط لكل دفعة • شهادة إتمام</span>
+          <span className="bf-pill bf-pill-gold"><GraduationCap aria-hidden="true" />{ACADEMY.seats} مقعداً فقط لكل دفعة • شهادة إتمام</span>
           <h2 id="bf-academy-title">أكاديمية بغداد المستقبل: ورشة تطبيقية مجانية ({ACADEMY.days} أيام أونلاين)</h2>
           <p>
             ما راح تدرس نظريات مملة. خلال {ACADEMY.days} أيام تطبيق عملي مباشر، تتعلم شلون تستخدم الذكاء الاصطناعي
@@ -174,6 +185,11 @@ export function Academy() {
             <li><CheckIcon />أتمتة ردود واتساب لمشروعك أو لزبائنك</li>
             <li><CheckIcon />بناء خدمة تقدر تبيعها بالسوق العراقي</li>
           </ul>
+          <div className="bf-academy-stats">
+            <span><CalendarDays aria-hidden="true" /><b>{ACADEMY.days} أيام</b> أونلاين</span>
+            <span><Users aria-hidden="true" /><b>{ACADEMY.seats}</b> مقعد</span>
+            <span><Award aria-hidden="true" /><b>شهادة</b> إتمام</span>
+          </div>
           <p className="bf-academy-note">هذا القسم للتعلّم فقط، وتسجيله منفصل عن مبيعات الأنظمة.</p>
         </div>
 
@@ -233,11 +249,11 @@ export function Faq() {
   return (
     <section className="bf-sec bf-sec-alt" id="faq" aria-labelledby="bf-faq-title">
       <div className="bf-wrap bf-narrow">
-        <header className="bf-sec-head">
+        <header className="bf-sec-head" data-reveal>
           <span className="bf-eyebrow">قبل ما تسأل</span>
           <h2 id="bf-faq-title">أسئلة أصحاب الشغل العراقيين</h2>
         </header>
-        <div className="bf-faq">
+        <div className="bf-faq" data-reveal>
           {FAQ.map((f, i) => (
             <details key={f.q} open={i === 0}>
               <summary>{f.q}</summary>

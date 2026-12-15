@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Briefcase, Layers, Stethoscope, Store, type LucideIcon } from 'lucide-react';
 import {
   CATEGORIES,
   CUSTOM_TAB,
@@ -13,6 +14,7 @@ import type { VideoRequest } from './VideoModal';
 
 const TABS = [...CATEGORIES.map(c => ({ id: c.id, label: c.label, short: c.short })), CUSTOM_TAB];
 const iqd = new Intl.NumberFormat('en-US');
+const TAB_ICONS: Record<string, LucideIcon> = { stores: Store, offices: Briefcase, services: Stethoscope, custom: Layers };
 
 /** Portfolio links edited in the /admin dashboard (stored via /api/projects) override ours, matched by image. */
 function useAdminLinks(): Map<string, string> {
@@ -120,12 +122,13 @@ export default function Systems({ onVideo }: { onVideo: (v: VideoRequest) => voi
     <section className="bf-sec" id="systems" aria-labelledby="bf-systems-title">
       <span id="work" className="bf-anchor" aria-hidden="true" />
       <div className="bf-wrap">
-        <header className="bf-sec-head">
+        <header className="bf-sec-head" data-reveal>
           <span className="bf-eyebrow">الأنظمة الجاهزة وأعمالنا</span>
           <h2 id="bf-systems-title">اختر النظام المناسب لنشاطك</h2>
           <p>اختار نوع شغلك، ونعرضلك بس الأنظمة اللي تحل مشكلتك.</p>
         </header>
 
+        <div className="bf-tabs-track" data-reveal>
         <div className="bf-tabs" role="tablist" aria-label="نوع النشاط">
           {TABS.map((t, i) => (
             <button
@@ -141,10 +144,12 @@ export default function Systems({ onVideo }: { onVideo: (v: VideoRequest) => voi
               onClick={() => setActive(t.id)}
               onKeyDown={e => onTabKey(e, i)}
             >
+              {(() => { const Icon = TAB_ICONS[t.id] ?? Layers; return <Icon aria-hidden="true" />; })()}
               <span className="bf-tab-long">{t.label}</span>
               <span className="bf-tab-short">{t.short}</span>
             </button>
           ))}
+        </div>
         </div>
 
         <div className="bf-panel" role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} key={active}>
