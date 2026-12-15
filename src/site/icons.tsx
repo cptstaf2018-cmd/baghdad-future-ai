@@ -58,3 +58,14 @@ export function LogoMark({ className }: P) {
     </svg>
   );
 }
+
+/** Stacked-layers brand mark used in the navbar, footer and beam hub. */
+export function BrandMark({ size = 18 }: { size?: number }) {
+  return (
+    <span className="bf-brand-mark" aria-hidden="true">
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
+      </svg>
+    </span>
+  );
+}

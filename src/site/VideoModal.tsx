@@ -69,7 +69,7 @@ export default function VideoModal({ video, onClose }: { video: VideoRequest | n
             </div>
           )}
         </div>
-        <a className="bf-btn bf-btn-wa bf-btn-block" href={waLink(video.waMessage)} target="_blank" rel="noopener noreferrer">
+        <a className="bf-btn bf-btn-emerald bf-btn-block" href={waLink(video.waMessage)} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon />اطلب تجربة مباشرة على واتساب
         </a>
       </div>
