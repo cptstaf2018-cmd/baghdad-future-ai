@@ -104,6 +104,9 @@ export function Founder() {
                 ? <a href={CONTACT.mapsUrl} {...ext}>{CONTACT.address || 'بغداد، العراق'}</a>
                 : <>{CONTACT.address || 'بغداد، العراق'}</>}
             </li>
+            {CONTACT.branch && (
+              <li><MapPin aria-hidden="true" /><span>فرع ثاني</span>{CONTACT.branch}</li>
+            )}
             {CONTACT.phone && (
               <li><Phone aria-hidden="true" /><span>الهاتف</span><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} dir="ltr">{CONTACT.phone}</a></li>
             )}
@@ -305,6 +308,7 @@ export function Footer() {
               <li><a href={LINKS.wakeelSite} {...ext}>موقع وكيل</a></li>
               <li><a href={LINKS.virtualHQ} {...ext}>المقر الافتراضي</a></li>
               <li>{CONTACT.address || 'بغداد، العراق'}</li>
+              {CONTACT.branch && <li>{CONTACT.branch}</li>}
             </ul>
           </div>
           <div>

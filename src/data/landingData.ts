@@ -22,11 +22,17 @@ export const CONTACT = {
    */
   wakeelDemoWhatsApp: '',
 
-  /** TODO: رقم الهاتف المباشر للاتصال، مثال: '+964 7XX XXX XXXX'. يُخفى إذا كان فارغاً. */
-  phone: '',
+  /**
+   * رقم الهاتف المباشر. مأخوذ من بطاقة الشركة (public/images/1.png) حيث يظهر كرقم واتساب ثانٍ.
+   * TODO: تأكد أنه يستقبل اتصالات، أو بدّله. يُخفى إذا كان فارغاً.
+   */
+  phone: '+964 770 668 8044',
 
-  /** TODO: العنوان في بغداد، مثال: 'بغداد — الكرادة، شارع ...'. إذا كان فارغاً يظهر «بغداد، العراق». */
-  address: '',
+  /** العنوان في بغداد، من بطاقة الشركة (public/images/1.png). إذا كان فارغاً يظهر «بغداد، العراق». */
+  address: 'بغداد — المنصور، قرب فلكة أبو جعفر المنصور',
+
+  /** فرع ثانٍ (اختياري)، من بطاقة الشركة. يُخفى إذا كان فارغاً. */
+  branch: 'أربيل — شارع 100، قرب أثاث التركي',
 
   /** TODO (اختياري): رابط موقعنا على خرائط Google. */
   mapsUrl: '',
@@ -80,6 +86,11 @@ export const HERO_VIDEO_URL = ''; // TODO: فيديو العرض الحي 30 ث�
 
 // ─── المنتجات (التبويبات) ───────────────────────────────────────────────────
 
+/** نص السعر الافتراضي تحت كل بطاقة (يظهر دائماً، والسعر الرقمي فوقه إذا ضُبط priceIQD). */
+export const PRICING = {
+  defaultNote: 'تجربة 3 أيام مجاناً • اشتراك شهري مرن بالدينار',
+};
+
 export type Product = {
   id: string;
   name: string;
@@ -92,6 +103,8 @@ export type Product = {
   priceIQD: number | null;
   /** مثل 'شهرياً' أو 'دفعة واحدة'. */
   pricePeriod?: string;
+  /** يستبدل PRICING.defaultNote لهذا المنتج (مثلاً للمنتجات اللي تُدفع مرة وحدة). */
+  priceNote?: string;
   img: string;
   /** موقع المنتج الرسمي (اختياري). */
   siteUrl?: string;
@@ -104,8 +117,10 @@ export type Product = {
 
 export type Category = {
   id: string;
+  /** اسم التبويب، قصير حتى تبقى التبويبات الأربعة بصف واحد. */
   label: string;
-  short: string;
+  /** شارة صغيرة اختيارية على التبويب. */
+  tag?: string;
   intro: string;
   products: Product[];
 };
@@ -113,8 +128,8 @@ export type Category = {
 export const CATEGORIES: Category[] = [
   {
     id: 'stores',
-    label: 'للمتاجر والبيجات (الأكثر طلباً)',
-    short: 'المتاجر والبيجات',
+    label: 'للمتاجر والبيجات',
+    tag: 'الأكثر طلباً',
     intro: 'إذا تبيع على واتساب أو إنستغرام أو فيسبوك، هذي الأنظمة ترد وتبيع وتسوّق عنك.',
     products: [
       {
@@ -153,6 +168,7 @@ export const CATEGORIES: Category[] = [
         solution: 'متجر سريع مربوط بالواتساب وطرق الدفع المحلية، مع لوحة إدارة كاملة.',
         priceIQD: null, // TODO: سعر المتجر الإلكتروني
         pricePeriod: 'دفعة واحدة',
+        priceNote: 'دفعة واحدة بالدينار • نجهزه ونسلّمه جاهز',
         img: '/images/pf-tikmart.jpg',
         siteUrl: 'https://zesty-licorice-3717d7.netlify.app/',
         videoUrl: '', // TODO: فيديو المتجر الإلكتروني
@@ -162,8 +178,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: 'offices',
-    label: 'للمكاتب والشركات والموظفين',
-    short: 'المكاتب والشركات',
+    label: 'للمكاتب والشركات',
     intro: 'للدوائر والشركات والموظفين اللي يضيع وقتهم بالكتب الرسمية والجداول.',
     products: [
       {
@@ -184,8 +199,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: 'services',
-    label: 'للعيادات والمدارس والمراكز',
-    short: 'العيادات والمدارس والمراكز',
+    label: 'للعيادات والمدارس',
     intro: 'أنظمة إدارة جاهزة للاشتراك، مبنية على طريقة شغل المؤسسات العراقية.',
     products: [
       {
@@ -286,8 +300,7 @@ export const PORTFOLIO: PortfolioItem[] = [
 
 export const CUSTOM_TAB = {
   id: 'custom',
-  label: 'مشاريعنا المخصصة والمؤسسية',
-  short: 'المشاريع المخصصة',
+  label: 'مشاريعنا الخاصة',
 };
 
 // ─── شريط الثقة ─────────────────────────────────────────────────────────────

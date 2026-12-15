@@ -4,6 +4,7 @@ import {
   CATEGORIES,
   CUSTOM_TAB,
   PORTFOLIO,
+  PRICING,
   WA_MESSAGES,
   waLink,
   type PortfolioItem,
@@ -12,7 +13,7 @@ import {
 import { ExternalIcon, PlayIcon, WhatsAppIcon } from './icons';
 import type { VideoRequest } from './VideoModal';
 
-const TABS = [...CATEGORIES.map(c => ({ id: c.id, label: c.label, short: c.short })), CUSTOM_TAB];
+const TABS: { id: string; label: string; tag?: string }[] = [...CATEGORIES.map(c => ({ id: c.id, label: c.label, tag: c.tag })), CUSTOM_TAB];
 const iqd = new Intl.NumberFormat('en-US');
 const TAB_ICONS: Record<string, LucideIcon> = { stores: Store, offices: Briefcase, services: Stethoscope, custom: Layers };
 
@@ -48,11 +49,12 @@ function ProductCard({ p, href, onVideo }: { p: Product; href?: string; onVideo:
           <div><dt>المشكلة</dt><dd>{p.problem}</dd></div>
           <div><dt>الحل</dt><dd>{p.solution}</dd></div>
         </dl>
-        <p className="bf-price">
-          {p.priceIQD
-            ? <>يبدأ من <strong>{iqd.format(p.priceIQD)} د.ع</strong>{p.pricePeriod ? ` / ${p.pricePeriod}` : ''}</>
-            : <>السعر بالدينار — <span>اسأل عنه على واتساب</span></>}
-        </p>
+        <div className="bf-price">
+          {p.priceIQD ? (
+            <p>يبدأ من <strong>{iqd.format(p.priceIQD)} د.ع</strong>{p.pricePeriod ? ` / ${p.pricePeriod}` : ''}</p>
+          ) : null}
+          <p className="bf-price-note">{p.priceNote ?? PRICING.defaultNote}</p>
+        </div>
         <div className="bf-card-acts">
           <a className="bf-btn bf-btn-wa" href={waLink(p.waMessage)} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon />{p.ctaLabel ?? 'اطلب تجربة على واتساب'}
@@ -145,8 +147,8 @@ export default function Systems({ onVideo }: { onVideo: (v: VideoRequest) => voi
               onKeyDown={e => onTabKey(e, i)}
             >
               {(() => { const Icon = TAB_ICONS[t.id] ?? Layers; return <Icon aria-hidden="true" />; })()}
-              <span className="bf-tab-long">{t.label}</span>
-              <span className="bf-tab-short">{t.short}</span>
+              <span>{t.label}</span>
+              {t.tag && <em className="bf-tab-tag">{t.tag}</em>}
             </button>
           ))}
         </div>

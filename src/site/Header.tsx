@@ -37,7 +37,7 @@ export default function Header() {
             <BuildingIcon /><span>المقر الافتراضي</span>
           </a>
           <a className="bf-btn bf-btn-wa bf-btn-sm bf-bar-cta" href={waLink(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon />جرّب مجاناً عبر واتساب
+            <WhatsAppIcon /><span className="bf-cta-long">جرّب مجاناً عبر واتساب</span><span className="bf-cta-short">جرّب مجاناً</span>
           </a>
           <button
             className="bf-burger"
