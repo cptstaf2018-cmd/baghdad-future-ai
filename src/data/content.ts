@@ -151,6 +151,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'testahil',
+    featured: true,
     name: { ar: 'تستاهل', en: 'Testahil' },
     category: { ar: 'السوبرماركت والمولات', en: 'Supermarkets and malls' },
     headline: { ar: 'كل زيارة تستاهل مكافأة.', en: 'Every visit deserves a reward.' },
@@ -179,6 +180,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'clinic',
+    featured: true,
     name: { ar: 'الذهبي', en: 'Al-Thahabi' },
     category: { ar: 'العيادات والصيدليات والمختبرات', en: 'Clinics, pharmacies and labs' },
     headline: { ar: 'إدارة عيادتك بذكاء.', en: 'Run your clinic intelligently.' },

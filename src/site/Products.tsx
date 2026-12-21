@@ -101,7 +101,11 @@ export default function Products() {
               </div>
             </div>
             <div className="bf-pdemo" key={`d-${p.id}`}>
-              <Demo play={onScreen} />
+              {Demo ? (
+                <Demo play={onScreen} />
+              ) : (
+                <Shot src={p.img} alt={t(p.name)} sizes="(min-width: 900px) 560px, 92vw" className="bf-pshot" />
+              )}
             </div>
           </div>
         </div>
