@@ -26,7 +26,15 @@ function useAdminOverrides() {
   return map;
 }
 
-const INITIAL = 4;
+const INITIAL = 6;
+
+/** Shown in the card's browser bar: the real domain, or the project name for free hosting sub-domains. */
+const host = (url: string, name: string) => {
+  try {
+    const h = new URL(url).host.replace(/^www\./, '');
+    return /\.(netlify|vercel)\.app$/.test(h) ? name : h;
+  } catch { return name; }
+};
 
 export default function Work() {
   const { t } = useLang();
@@ -62,15 +70,18 @@ export default function Work() {
 
         <ul className="bf-gallery" key={tab}>
           {shown.map((w, i) => (
-            <li key={w.id} className={`bf-card bf-card-${i % 4}`}>
+            <li key={w.id} className="bf-card bf-work-card" style={{ animationDelay: `${(i % 6) * 60}ms` }}>
               <a href={w.url} target="_blank" rel="noopener">
-                <span className="bf-card-shot"><Shot src={w.img} alt={t({ ar: `لقطة من ${w.name.ar}`, en: `Screenshot of ${w.name.en}` })} sizes={i % 4 === 0 ? '(min-width: 1000px) 60vw, 100vw' : '(min-width: 1000px) 40vw, 100vw'} /></span>
+                <span className="bf-frame">
+                  <span className="bf-frame-bar" aria-hidden="true"><i /><i /><i /><span dir="ltr">{host(w.url, w.name.en)}</span></span>
+                  <span className="bf-card-shot"><Shot src={w.img} alt={t({ ar: `لقطة من ${w.name.ar}`, en: `Screenshot of ${w.name.en}` })} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw" /></span>
+                </span>
                 <span className="bf-card-meta">
                   <small>{t(w.category)}</small>
                   <b>{t(w.name)}</b>
                   <span>{t(w.desc)}</span>
                 </span>
-                <span className="bf-card-go" aria-hidden="true"><ArrowIcon /></span>
+                <span className="bf-work-go">{t({ ar: 'زيارة الموقع', en: 'Visit site' })}<ArrowIcon /></span>
               </a>
             </li>
           ))}
