@@ -1,6 +1,6 @@
 import { CONTACT, LINKS, NAV, SOCIALS, waLink } from '@/data/content';
 import { useLang } from './i18n';
-import { LogoMark, WhatsAppIcon, ArrowIcon } from './icons';
+import { LogoMark, WhatsAppIcon } from './icons';
 import { socialIcons } from './socials';
 
 export function Contact() {
@@ -23,7 +23,6 @@ export function Contact() {
         <dl className="bf-contact-info">
           <div><dt>{t({ ar: 'المقر', en: 'Office' })}</dt><dd>{t(CONTACT.address)}</dd></div>
           <div><dt>{t({ ar: 'الفرع', en: 'Branch' })}</dt><dd>{t(CONTACT.branch)}</dd></div>
-          <div><dt>{t({ ar: 'المقر الافتراضي', en: 'Virtual HQ' })}</dt><dd><a href={LINKS.virtualHQ} target="_blank" rel="noopener">{t({ ar: 'زر مقرنا الافتراضي', en: 'Visit our virtual HQ' })}<ArrowIcon /></a></dd></div>
         </dl>
       </div>
     </section>
