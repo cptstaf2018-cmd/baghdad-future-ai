@@ -7,6 +7,7 @@ const PHONE = '9647806688044';
 // Email signature: change it here and every app's email updates.
 const SENDER = { name: 'فريق بغداد المستقبل', role: 'قسم المبيعات' };
 const F = "font-family:'Segoe UI','Noto Sans Arabic','Geeza Pro',Tahoma,Arial,sans-serif;";
+const AUD = { wakeel: 'لأصحاب المحلات والمتاجر', masar: 'لأصحاب المدارس الأهلية', carecar: 'لأصحاب مراكز صيانة السيارات', sanad: 'للمكاتب والدوائر', clinic: 'لأطباء وأصحاب العيادات', testahil: 'لأصحاب المحلات والمطاعم' };
 const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 
 const email = a => `<!DOCTYPE html>
@@ -43,21 +44,22 @@ ${a.subjects.map((s, i) => `  ${i + 1}) ${s}`).join('\n')}
   </td></tr>
 
   <tr><td class="px" style="background:#050709;padding:36px 32px 28px;${F}">
-    <div style="display:inline-block;padding:5px 14px;border:1px solid ${a.accent}55;border-radius:999px;font-size:13px;font-weight:700;color:${a.accent};">${a.name} — ${a.tag}</div>
+    <div style="display:inline-block;padding:5px 14px;border:1px solid ${a.accent}55;border-radius:999px;font-size:13px;font-weight:700;color:${a.accent};">${AUD[a.id]}</div>
     <h1 class="h1" style="margin:16px 0 0;${F}font-size:34px;line-height:1.35;font-weight:800;color:#F5F7F7;">${a.hook[0]}<br><span style="color:${a.accent};">${a.hook[1]}</span></h1>
-    <p style="margin:16px 0 0;font-size:17px;line-height:1.95;color:#C9D2D4;">${a.story.replace('<b>', '<b style="color:#F5F7F7;">')}</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr><td>
-      <a class="btn" href="${a.url}" style="display:inline-block;background:${a.accent};color:${a.dark};font-size:16px;font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none;">${a.cta} ←</a>
-    </td></tr></table>
+    <p style="margin:16px 0 0;font-size:17px;line-height:1.95;color:#C9D2D4;">${a.scene}</p>
   </td></tr>
 
-  <tr><td style="background:#050709;padding:0;">
-    <a href="${a.url}"><img src="${SITE}/images/email/${a.id}.jpg" width="600" alt="${a.name} — ${a.tag}" style="display:block;width:100%;max-width:600px;height:auto;"></a>
-  </td></tr>
-
-  <tr><td class="px" style="background:#FFFFFF;padding:34px 32px 6px;${F}">
+  <tr><td class="px" style="background:#FFFFFF;padding:34px 32px 8px;${F}">
     <p style="margin:0;font-size:16px;line-height:1.95;color:#2B3437;">السلام عليكم [اسم المستلم]،</p>
-    <p style="margin:10px 0 0;font-size:16px;line-height:1.95;color:#2B3437;">هذا اللي يسويه لك <b>${a.name}</b> من أول يوم:</p>
+    <p style="margin:12px 0 0;font-size:16px;line-height:1.95;color:#2B3437;">${a.cost}</p>
+    <div style="margin-top:22px;font-size:17px;font-weight:800;color:#0B1013;">ليش الحل المعتاد ما يكفي؟</div>
+    <p style="margin:6px 0 0;font-size:16px;line-height:1.95;color:#2B3437;">${a.oldway}</p>
+    <div style="margin-top:22px;font-size:17px;font-weight:800;color:#0B1013;">الحل: ${a.name}</div>
+    <p style="margin:6px 0 0;font-size:16px;line-height:1.95;color:#2B3437;">${a.solution}</p>
+  </td></tr>
+
+  <tr><td class="px" style="background:#FFFFFF;padding:14px 32px 0;">
+    <a href="${a.url}"><img src="${SITE}/images/email/${a.id}.jpg" width="536" alt="${a.name} — ${a.tag}" style="display:block;width:100%;max-width:536px;height:auto;border-radius:12px;"></a>
   </td></tr>
 
   <tr><td class="px" style="background:#FFFFFF;padding:14px 32px 10px;${F}">
@@ -70,12 +72,12 @@ ${a.benefits.map(([t, d], i) => `      <tr><td width="44" valign="top" style="pa
   <tr><td class="px" style="background:#FFFFFF;padding:20px 32px 32px;${F}">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3EEE4;border-radius:14px;">
       <tr><td style="padding:24px;${F}">
-        <div style="font-size:19px;font-weight:800;color:#0B1013;">تحب تشوفه على شغلك أنت؟</div>
-        <div style="margin-top:6px;font-size:15px;line-height:1.8;color:#556063;">رسالة وحدة على واتساب، ونرتّبلك تجربة على بياناتك.</div>
+        <div style="font-size:19px;font-weight:800;color:#0B1013;">جرّبه قبل ما تقرر</div>
+        <div style="margin-top:6px;font-size:15px;line-height:1.8;color:#556063;">${a.offer}</div>
         <div style="margin-top:18px;">
-          <a class="btn" href="${wa(a.wa)}" style="display:inline-block;background:#0B1013;color:#FFFFFF;font-size:15px;font-weight:700;padding:13px 26px;border-radius:999px;text-decoration:none;margin-left:8px;">اسألنا على واتساب</a>
-          <a class="btn" href="${a.url}" style="display:inline-block;border:1px solid #C9C2B4;color:#0B1013;font-size:15px;font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;">موقع ${a.name}</a>
+          <a class="btn" href="${wa(a.wa)}" style="display:inline-block;background:#0B1013;color:#FFFFFF;font-size:16px;font-weight:800;padding:14px 30px;border-radius:999px;text-decoration:none;">ابدأ التجربة على واتساب ←</a>
         </div>
+        <div style="margin-top:12px;font-size:13px;color:#7D898C;">يرد عليك فريق عراقي، وباللهجة العراقية. أو <a href="${a.url}" style="color:#556063;">شوف موقع ${a.name}</a>.</div>
       </td></tr>
     </table>
   </td></tr>
