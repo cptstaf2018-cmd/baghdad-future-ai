@@ -36,17 +36,17 @@ ${a.subjects.map((s, i) => `  ${i + 1}) ${s}`).join('\n')}
 <tr><td align="center" style="padding:28px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;direction:rtl;text-align:right;">
 
-  <tr><td class="px" style="background:#050709;border-radius:18px 18px 0 0;padding:22px 32px 0;${F}">
+  <tr><td class="px" style="background:#FFFFFF;border-top:5px solid ${a.ink};border-radius:18px 18px 0 0;padding:22px 32px 0;${F}">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td style="${F}font-size:16px;font-weight:700;color:#F5F7F7;"><span style="color:#82FFD4;">&#9679;</span>&nbsp; بغداد المستقبل <span style="color:#82FFD4;font-family:Arial,sans-serif;">AI</span></td>
-      <td align="left" style="${F}font-size:13px;"><a href="${a.url}" style="color:#A6B2B5;text-decoration:none;">${a.host}</a></td>
+      <td style="${F}font-size:16px;font-weight:700;color:#0B1013;"><span style="color:#0B7A5C;">&#9679;</span>&nbsp; بغداد المستقبل <span style="color:#0B7A5C;font-family:Arial,sans-serif;">AI</span></td>
+      <td align="left" style="${F}font-size:13px;"><a href="${a.url}" style="color:#7D898C;text-decoration:none;">${a.host}</a></td>
     </tr></table>
   </td></tr>
 
-  <tr><td class="px" style="background:#050709;padding:36px 32px 28px;${F}">
-    <div style="display:inline-block;padding:5px 14px;border:1px solid ${a.accent}55;border-radius:999px;font-size:13px;font-weight:700;color:${a.accent};">${AUD[a.id]}</div>
-    <h1 class="h1" style="margin:16px 0 0;${F}font-size:34px;line-height:1.35;font-weight:800;color:#F5F7F7;">${a.hook[0]}<br><span style="color:${a.accent};">${a.hook[1]}</span></h1>
-    <p style="margin:16px 0 0;font-size:17px;line-height:1.95;color:#C9D2D4;">${a.scene}</p>
+  <tr><td class="px" style="background:#FFFFFF;padding:36px 32px 28px;${F}">
+    <div style="display:inline-block;padding:5px 14px;border:1px solid ${a.accent};background:${a.accent}2E;border-radius:999px;font-size:13px;font-weight:700;color:${a.ink};">${AUD[a.id]}</div>
+    <h1 class="h1" style="margin:16px 0 0;${F}font-size:34px;line-height:1.35;font-weight:800;color:#0B1013;">${a.hook[0]}<br><span style="color:${a.ink};">${a.hook[1]}</span></h1>
+    <p style="margin:16px 0 0;font-size:17px;line-height:1.95;color:#3D474A;">${a.scene}</p>
   </td></tr>
 
   <tr><td class="px" style="background:#FFFFFF;padding:34px 32px 8px;${F}">
@@ -92,8 +92,8 @@ ${a.benefits.map(([t, d], i) => `      <tr><td width="44" valign="top" style="pa
     </td></tr></table>
   </td></tr>
 
-  <tr><td class="px" style="background:#050709;border-radius:0 0 18px 18px;padding:22px 32px;${F}">
-    <div style="font-size:13px;line-height:1.9;color:#A6B2B5;"><b style="color:#F5F7F7;">${a.name}</b> منتج من <a href="${SITE}/" style="color:#82FFD4;text-decoration:none;">بغداد المستقبل للذكاء الاصطناعي</a> — شركة تقنية عراقية منذ 2023.</div>
+  <tr><td class="px" style="background:#F3EEE4;border-radius:0 0 18px 18px;padding:22px 32px;${F}">
+    <div style="font-size:13px;line-height:1.9;color:#556063;"><b style="color:#0B1013;">${a.name}</b> منتج من <a href="${SITE}/" style="color:#0B7A5C;text-decoration:none;">بغداد المستقبل للذكاء الاصطناعي</a> — شركة تقنية عراقية منذ 2023.</div>
     <div style="margin-top:8px;font-size:12px;line-height:1.9;color:#7D898C;">بغداد — المنصور، قرب فلكة أبو جعفر المنصور · أربيل — شارع 100<br>وصلتك هذه الرسالة للتعريف بخدماتنا. إن لم ترغب بمثلها، رد بكلمة «إلغاء» وسنحذف عنوانك.</div>
   </td></tr>
 
@@ -108,14 +108,14 @@ ${a.benefits.map(([t, d], i) => `      <tr><td width="44" valign="top" style="pa
 const frame = a => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0}
-body{width:1200px;background:#050709}
-.s{position:relative;padding:8px 80px 0;overflow:hidden;background:radial-gradient(60% 70% at 50% 100%,${a.accent}33,transparent 70%),#050709}
-.s:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(transparent,#000 40%,transparent)}
-.w{position:relative;border-radius:16px 16px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-bottom:0;box-shadow:0 -10px 80px -20px ${a.accent}66}
-.b{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:#161E21;direction:ltr}
-.b i{width:11px;height:11px;border-radius:50%;background:#2E393D}
-.b span{margin:0 auto;padding:4px 18px;border-radius:8px;background:#0B1013;font:500 15px Inter,sans-serif;color:#9AA7AA}
-img{display:block;width:100%;aspect-ratio:16/9.2;object-fit:cover;object-position:top}
+body{width:1200px;background:#FFFFFF}
+.s{position:relative;padding:56px 80px 64px;overflow:hidden;background:radial-gradient(70% 80% at 50% 60%,${a.accent}55,transparent 70%),#F7F4EE}
+.s:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(11,16,19,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,16,19,.045) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(transparent,#000 40%,transparent)}
+.w{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(11,16,19,.12);box-shadow:0 24px 60px -24px rgba(11,16,19,.35)}
+.b{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:#ECEFEF;direction:ltr}
+.b i{width:11px;height:11px;border-radius:50%;background:#C9D0D1}
+.b span{margin:0 auto;padding:4px 18px;border-radius:8px;background:#FFFFFF;font:500 15px Inter,sans-serif;color:#556063}
+img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 </style></head><body><div class="s"><div class="w"><div class="b"><i></i><i></i><i></i><span>${a.host}</span></div>
 <img src="../../public/images/opt/${a.img}-1280.webp"></div></div></body></html>`;
 
