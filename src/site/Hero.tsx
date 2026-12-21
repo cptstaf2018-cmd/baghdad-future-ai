@@ -70,13 +70,37 @@ function AppPanel() {
   );
 }
 
+/** The free MotionSites glass-sphere plate (template "ConSentinel"), used by its published URLs. */
+const PLATE_VIDEO = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_105953_21ad8049-9088-4a00-bad3-aee6b5575a2b.mp4';
+const PLATE_POSTER = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_105822_bf7c2d53-9957-4521-bbbf-7c1ab7a70130.png';
+
+/** Holds the plate on its first frame for reduced motion, and resumes it when the tab comes back. */
+function usePlate() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const q = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => { if (q.matches) { v.pause(); v.currentTime = 0; } else v.play().catch(() => {}); };
+    const onVis = () => { if (!document.hidden) sync(); };
+    q.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', onVis);
+    v.addEventListener('canplay', sync);
+    sync();
+    return () => { q.removeEventListener('change', sync); document.removeEventListener('visibilitychange', onVis); v.removeEventListener('canplay', sync); };
+  }, []);
+  return ref;
+}
+
 export default function Hero() {
   const { t } = useLang();
+  const plate = usePlate();
   return (
     <section className="bf-gh" id="top" data-section aria-labelledby="bf-hero-title">
       <div className="bf-gh-plate" aria-hidden="true">
-        <span className="bf-gh-orb" />
-        <span className="bf-gh-ring" />
+        <video ref={plate} className="bf-gh-video" src={PLATE_VIDEO} poster={PLATE_POSTER}
+          autoPlay muted loop playsInline preload="auto" disablePictureInPicture />
+        <span className="bf-gh-tint" />
       </div>
       <div className="bf-wrap bf-gh-inner">
         <div className="bf-gh-main">
