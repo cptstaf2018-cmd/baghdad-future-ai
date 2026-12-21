@@ -25,7 +25,6 @@ export function waLink(message: string): string {
 }
 
 export const LINKS = {
-  virtualHQ: 'https://hq.wakeel-iq.store/',
   privacy: '/privacy/',
   terms: '/terms/',
 };
