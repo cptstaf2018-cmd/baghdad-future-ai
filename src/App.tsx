@@ -1,4 +1,3 @@
-import { LangProvider } from '@/hooks/useLang';
 import AdminDashboard from '@/components/AdminDashboard';
 import Site from '@/site/Site';
 
@@ -7,9 +6,6 @@ export default function App() {
     return <AdminDashboard />;
   }
 
-  return (
-    <LangProvider>
-      <Site />
-    </LangProvider>
-  );
+  // The public landing page is Arabic-only (lang="ar" dir="rtl" is set in index.html).
+  return <Site />;
 }
