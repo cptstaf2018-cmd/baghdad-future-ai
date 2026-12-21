@@ -91,7 +91,7 @@ html[dir='rtl'] .bf-arrow { transform: scaleX(-1); }
 .bf-nav-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; gap: 24px; }
 .bf-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 17px/1 var(--display); color: var(--text); white-space: nowrap; }
 .bf-brand b { margin-inline-start: 5px; font-family: 'Inter', sans-serif; color: var(--mint); font-weight: 700; }
-.bf-logo, .bf-brand svg { width: 32px; height: 32px; flex: none; }
+.bf-logo, .bf-brand svg, .bf-brand img { width: 32px; height: 32px; flex: none; object-fit: contain; }
 .bf-nav-links { display: flex; gap: 4px; }
 .bf-nav-links a { position: relative; padding: 8px 14px; font-size: 15px; color: var(--muted); border-radius: 999px; transition: color .18s; }
 .bf-nav-links a:hover { color: var(--text); }

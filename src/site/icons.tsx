@@ -25,14 +25,7 @@ export function CheckIcon({ className }: P) {
   );
 }
 
-/** The existing Baghdad Future AI logo mark (four connected nodes). */
+/** The Baghdad Future AI logo mark (interlocked B and F). */
 export function LogoMark({ className }: P) {
-  return (
-    <svg className={className} viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-      <circle cx="8" cy="14" r="3" fill="currentColor" />
-      <circle cx="16" cy="9" r="3" fill="currentColor" />
-      <circle cx="16" cy="19" r="3" fill="#82FFD4" />
-      <circle cx="23" cy="14" r="2" fill="currentColor" />
-    </svg>
-  );
+  return <img className={className} src="/images/bf-logo.png" width="32" height="32" alt="" aria-hidden="true" />;
 }
