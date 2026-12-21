@@ -545,18 +545,9 @@ html.bf-page body { background: linear-gradient(180deg, #E6EDF6 0%, #EEF3F9 40%,
 .bf-gh { position: relative; min-height: 100vh; min-height: 100svh; display: flex; isolation: isolate; overflow: hidden; }
 .bf-gh-plate { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(70% 60% at 50% 45%, #F7FAFD 0%, #E9F0F8 55%, #E1E9F4 100%); }
-.bf-gh-orb { position: absolute; top: 50%; left: 50%; width: min(64vw, 780px); aspect-ratio: 1; translate: -42% -50%; border-radius: 50%;
-  background:
-    radial-gradient(42% 30% at 34% 24%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%),
-    radial-gradient(60% 40% at 62% 82%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 70%),
-    radial-gradient(circle at 50% 55%, rgba(205, 222, 242, .2) 40%, rgba(150, 180, 215, .38) 68%, rgba(255, 255, 255, .7) 71%, rgba(170, 195, 225, .25) 75%, transparent 76%);
-  box-shadow: inset 0 0 80px rgba(255, 255, 255, .55), 0 60px 120px -50px rgba(40, 70, 120, .35);
-  animation: bf-orb 14s ease-in-out infinite alternate; }
-.bf-gh-ring { position: absolute; top: 50%; left: 50%; width: min(92vw, 1120px); aspect-ratio: 1 / .34; translate: -45% -48%; rotate: -24deg; border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, .85); box-shadow: 0 0 0 1px rgba(120, 150, 190, .18), inset 0 0 30px rgba(255, 255, 255, .4);
-  animation: bf-ring-drift 18s ease-in-out infinite alternate; }
-@keyframes bf-orb { from { transform: translateY(-1.5%) scale(1); } to { transform: translateY(1.5%) scale(1.02); } }
-@keyframes bf-ring-drift { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.bf-gh-video { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); object-fit: cover; object-position: 50% 50%;
+  filter: brightness(1.006) saturate(.965); transform: scale(1.002); }
+.bf-gh-tint { position: absolute; inset: 0; background: rgba(255, 249, 240, .05); }
 .bf-gh-inner { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: 132px 48px; }
 .bf-gh-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 330px; align-items: center; gap: clamp(28px, 4vw, 64px); }
 .bf-gh-eyebrow { font-size: clamp(14px, 1.15vw, 16px); font-weight: 500; color: var(--muted); }
@@ -620,7 +611,44 @@ html[dir='ltr'] .bf-gh-slash { background: linear-gradient(to top left, transpar
   .bf-gh-stat { flex-direction: column; align-items: flex-start; gap: 8px; }
   .bf-gh-meet { width: 100%; }
   .bf-gh-meet .bf-gh-knob { margin-inline-start: auto; }
-  .bf-gh-orb { width: 120vw; translate: -50% -30%; }
 }
-@media (prefers-reduced-motion: reduce) { .bf-gh-orb, .bf-gh-ring { animation: none; } }
 .bf-answer-kicker { color: var(--mint) !important; }
+
+/* ─── Wakeel demo: a real-looking WhatsApp chat (light) ──────────────────── */
+.bf-pdemo[data-demo='wakeel'] { background: linear-gradient(145deg, #F4F8FC, #DDE8F4); box-shadow: 0 30px 60px -34px rgba(15, 27, 49, .35), inset 0 0 0 1px rgba(255, 255, 255, .7); }
+.bf-pdemo[data-demo='wakeel']::before { background: radial-gradient(closest-side, rgba(37, 211, 102, .22), transparent); }
+.bf-pdemo[data-demo='wakeel']::after { display: none; }
+.bf-wa { --wa-green: #008069; --wa-out: #D9FDD3; --wa-ink: #111B21; --wa-sub: #667781;
+  width: min(360px, 100%); border-radius: 38px; padding: 8px; background: #111B21; border: 0;
+  box-shadow: 0 0 0 1.5px #2A3942, 0 40px 80px -36px rgba(15, 27, 49, .55); color: var(--wa-ink); font-family: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif; }
+.bf-wa > * { background-clip: padding-box; }
+.bf-wa-status { display: flex; justify-content: space-between; align-items: center; padding: 8px 22px 6px; border-radius: 30px 30px 0 0; background: var(--wa-green); color: #fff; font: 600 12px/1 'Inter', sans-serif; }
+.bf-wa-sys { display: flex; gap: 3px; align-items: flex-end; }
+.bf-wa-sys i { width: 3px; border-radius: 1px; background: #fff; }
+.bf-wa-sys i:nth-child(1) { height: 5px; } .bf-wa-sys i:nth-child(2) { height: 8px; } .bf-wa-sys i:nth-child(3) { height: 11px; }
+.bf-wa-head { gap: 8px; padding: 8px 10px 10px; background: var(--wa-green); color: #fff; }
+.bf-wa-back { width: 22px; height: 22px; flex: none; transform: scaleX(-1); }
+html[dir='ltr'] .bf-wa-back { transform: none; }
+.bf-wa-avatar { background: #DFE5E7; color: #54656F; width: 38px; height: 38px; font-size: 17px; }
+.bf-wa-who { flex: 1; min-width: 0; }
+.bf-wa-who strong { font-size: 15.5px; font-weight: 600; color: #fff; }
+.bf-wa-who small { color: rgba(255, 255, 255, .82); font-size: 12px; }
+.bf-wa-icons { display: flex; gap: 16px; color: #fff; }
+.bf-wa-icons svg { width: 20px; height: 20px; }
+.bf-wa-chat { position: relative; gap: 6px; padding: 12px 12px 14px; background-color: #EFEAE2;
+  background-image: radial-gradient(rgba(84, 101, 111, .1) 1.2px, transparent 1.4px), radial-gradient(rgba(84, 101, 111, .07) 1px, transparent 1.2px);
+  background-size: 22px 22px, 22px 22px; background-position: 0 0, 11px 11px; }
+.bf-wa-chip { align-self: center; margin: 0 0 4px; padding: 4px 10px; border-radius: 8px; background: #FFF6C5; color: #54656F; font-size: 11.5px; line-height: 1.5; box-shadow: 0 1px .5px rgba(11, 20, 26, .13); }
+.bf-wa .bf-bubble { max-width: 80%; padding: 6px 9px 18px; border-radius: 8px; color: var(--wa-ink); font-size: 14.5px; box-shadow: 0 1px .5px rgba(11, 20, 26, .13); }
+.bf-wa .bf-bubble small { color: var(--wa-sub); }
+.bf-wa .bf-bubble time { display: inline-flex; align-items: center; gap: 3px; bottom: 3px; color: var(--wa-sub); font-size: 10.5px; }
+/* seen from the customer's phone: the customer's messages are sent (green, ticks), the store's replies arrive (white) */
+.bf-wa .bf-bubble.is-customer { align-self: flex-end; background: var(--wa-out); border-radius: 8px; border-start-end-radius: 0; }
+.bf-wa .bf-bubble.is-bot { align-self: flex-start; background: #fff; border-radius: 8px; border-start-start-radius: 0; }
+.bf-wa .bf-bubble.is-typing i { background: #8696A0; }
+.bf-wa-ticks { width: 16px; height: 10px; color: #53BDEB; }
+.bf-wa-input { gap: 6px; padding: 7px 7px 8px; border-radius: 0 0 30px 30px; background: #F0F2F5; }
+.bf-wa-input span { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #fff; color: #8696A0; }
+.bf-wa-input span svg { width: 20px; height: 20px; flex: none; color: #54656F; }
+.bf-wa-input b { display: grid; place-items: center; width: 42px; height: 42px; background: #00A884; color: #fff; }
+.bf-wa-input b svg { width: 20px; height: 20px; }

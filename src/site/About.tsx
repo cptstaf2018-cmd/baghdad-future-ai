@@ -1,6 +1,5 @@
-import { LINKS, PRODUCTS } from '@/data/content';
+import { PRODUCTS } from '@/data/content';
 import { useLang } from './i18n';
-import { ArrowIcon } from './icons';
 
 /** Eight-point star lattice: an original geometric motif drawn from Baghdadi mashrabiya and tile work. */
 function Lattice() {
@@ -49,8 +48,7 @@ export default function About() {
             })}
           </p>
           <p className="bf-founder">
-            {t({ ar: 'المؤسس: ', en: 'Founder: ' })}
-            <a href={LINKS.founderFacebook} target="_blank" rel="noopener">{t({ ar: 'كابتن سعد', en: 'Captain Saad' })}<ArrowIcon /></a>
+            {t({ ar: 'فريق بغداد المستقبل', en: 'The Baghdad Future team' })}
           </p>
         </div>
         <div className="bf-about-side" data-reveal>

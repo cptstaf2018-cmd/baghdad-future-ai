@@ -100,7 +100,7 @@ export default function Products() {
                 </a>
               </div>
             </div>
-            <div className="bf-pdemo" key={`d-${p.id}`}>
+            <div className="bf-pdemo" data-demo={p.id} key={`d-${p.id}`}>
               {Demo ? (
                 <Demo play={onScreen} />
               ) : (

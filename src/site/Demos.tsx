@@ -39,26 +39,36 @@ export function WakeelDemo({ play }: { play: boolean }) {
   const typing = play && step < WAKEEL_DEMO.length && next?.from === 'bot';
 
   return (
-    <div className="bf-device bf-phone">
-      <div className="bf-phone-head">
-        <span className="bf-avatar" aria-hidden="true">و</span>
-        <div>
+    <div className="bf-device bf-phone bf-wa">
+      <div className="bf-wa-status" aria-hidden="true"><span>9:41</span><span className="bf-wa-sys"><i /><i /><i /></span></div>
+      <div className="bf-phone-head bf-wa-head">
+        <svg className="bf-wa-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 9 12l6.5 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span className="bf-avatar bf-wa-avatar" aria-hidden="true">ن</span>
+        <div className="bf-wa-who">
           <strong>{t({ ar: 'متجر النخلة', en: 'Al-Nakhla Store' })}</strong>
-          <small>{t({ ar: 'يرد عبر وكيل', en: 'Replies via Wakeel' })}</small>
+          <small>{typing ? t({ ar: 'يكتب…', en: 'typing…' }) : t({ ar: 'متصل الآن', en: 'online' })}</small>
         </div>
-        <SampleTag />
+        <span className="bf-wa-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M15 10.5V7a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 3 7v10a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 15 17v-3.5l5 3.5v-10z" fill="currentColor" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" /></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="currentColor" /><circle cx="12" cy="12" r="1.8" fill="currentColor" /><circle cx="12" cy="19" r="1.8" fill="currentColor" /></svg>
+        </span>
       </div>
-      <div className="bf-chat" role="log" aria-label={t({ ar: 'محادثة تجريبية', en: 'Sample conversation' })} dir="rtl">
+      <div className="bf-chat bf-wa-chat" role="log" aria-label={t({ ar: 'محادثة تجريبية', en: 'Sample conversation' })} dir="rtl">
+        <p className="bf-wa-chip">{t({ ar: 'عرض توضيحي • بيانات تجريبية', en: 'Demo • sample data' })}</p>
         {WAKEEL_DEMO.slice(0, step).map((m, i) => (
           <div key={i} className={`bf-bubble ${m.from === 'bot' ? 'is-bot' : 'is-customer'}`}>
             <span lang="ar">{m.text.ar}</span>
             {lang === 'en' && <small lang="en" dir="ltr">{m.text.en}</small>}
-            <time>{`9:4${i + 1}`}</time>
+            <time>{`9:4${i + 1}`}{m.from !== 'bot' && <svg className="bf-wa-ticks" viewBox="0 0 18 11" aria-hidden="true"><path d="m1 6 3.2 3.2L11 2.4M7 9.2 7.6 9.8 15 2.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}</time>
           </div>
         ))}
         {typing && <div className="bf-bubble is-bot is-typing" aria-label={t({ ar: 'وكيل يكتب', en: 'Wakeel is typing' })}><i /><i /><i /></div>}
       </div>
-      <div className="bf-phone-input" aria-hidden="true"><span>{t({ ar: 'اكتب رسالة', en: 'Type a message' })}</span><b /></div>
+      <div className="bf-phone-input bf-wa-input" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.7" /><circle cx="9" cy="10" r="1.2" fill="currentColor" /><circle cx="15" cy="10" r="1.2" fill="currentColor" /><path d="M8.5 14.2a4 4 0 0 0 7 0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>{t({ ar: 'مراسلة', en: 'Message' })}</span>
+        <b><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12z" fill="currentColor" /></svg></b>
+      </div>
     </div>
   );
 }
