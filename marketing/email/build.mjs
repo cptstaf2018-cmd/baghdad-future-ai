@@ -4,6 +4,8 @@ import { APPS } from './apps.mjs';
 const DIR = new URL('.', import.meta.url).pathname;
 const SITE = 'https://baghdad-future-ai.my';
 const PHONE = '9647806688044';
+// Email signature: change it here and every app's email updates.
+const SENDER = { name: 'فريق بغداد المستقبل', role: 'قسم المبيعات' };
 const F = "font-family:'Segoe UI','Noto Sans Arabic','Geeza Pro',Tahoma,Arial,sans-serif;";
 const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 
@@ -81,8 +83,8 @@ ${a.benefits.map(([t, d], i) => `      <tr><td width="44" valign="top" style="pa
   <tr><td class="px" style="background:#FFFFFF;padding:0 32px 32px;${F}">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #E6EAEA;"><tr><td style="padding-top:22px;${F}">
       <div style="font-size:15px;color:#556063;">مع التحية،</div>
-      <div style="margin-top:4px;font-size:16px;font-weight:700;color:#0B1013;">كابتن سعد</div>
-      <div style="font-size:14px;color:#556063;">المؤسس — بغداد المستقبل للذكاء الاصطناعي</div>
+      <div style="margin-top:4px;font-size:16px;font-weight:700;color:#0B1013;">${SENDER.name}</div>
+      <div style="font-size:14px;color:#556063;">${SENDER.role}</div>
       <div style="margin-top:4px;font-size:14px;color:#556063;">واتساب: <a href="${wa(a.wa)}" style="color:#0B7A5C;text-decoration:none;" dir="ltr">+964 780 668 8044</a></div>
       <div style="margin-top:18px;padding:14px 16px;background:${a.accent}1F;border-right:3px solid ${a.ink};border-radius:8px;font-size:15px;line-height:1.85;color:#2B3437;"><b>ملاحظة:</b> ${a.ps}</div>
     </td></tr></table>
