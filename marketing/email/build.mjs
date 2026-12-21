@@ -6,7 +6,7 @@ const SITE = 'https://baghdad-future-ai.my';
 const PHONE = '9647806688044';
 // Email signature: change it here and every app's email updates.
 const SENDER = { name: 'فريق بغداد المستقبل', role: 'قسم المبيعات' };
-const F = "font-family:'Segoe UI','Noto Sans Arabic','Geeza Pro',Tahoma,Arial,sans-serif;";
+const F = "font-family:'IBM Plex Sans Arabic','Segoe UI','Noto Sans Arabic','Geeza Pro',Tahoma,Arial,sans-serif;";
 const AUD = { wakeel: 'لأصحاب المحلات والمتاجر', masar: 'لأصحاب المدارس الأهلية', carecar: 'لأصحاب مراكز صيانة السيارات', sanad: 'للمكاتب والدوائر', clinic: 'لأطباء وأصحاب العيادات', testahil: 'لأصحاب المحلات والمطاعم' };
 const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 
@@ -16,6 +16,7 @@ const email = a => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <title>${a.subjects[0]}</title>
 <!-- Subject line options:
 ${a.subjects.map((s, i) => `  ${i + 1}) ${s}`).join('\n')}
@@ -33,68 +34,38 @@ ${a.subjects.map((s, i) => `  ${i + 1}) ${s}`).join('\n')}
 <body style="margin:0;padding:0;background:#E9EDED;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${a.preheader}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#E9EDED;">
-<tr><td align="center" style="padding:28px 12px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;direction:rtl;text-align:right;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;direction:rtl;text-align:right;background:#FFFFFF;border-top:5px solid ${a.ink};border-radius:0 0 18px 18px;">
 
-  <tr><td class="px" style="background:#FFFFFF;border-top:5px solid ${a.ink};border-radius:18px 18px 0 0;padding:22px 32px 0;${F}">
+  <tr><td class="px" style="padding:22px 32px 0;${F}">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td style="${F}font-size:16px;font-weight:700;color:#0B1013;"><span style="color:#0B7A5C;">&#9679;</span>&nbsp; بغداد المستقبل <span style="color:#0B7A5C;font-family:Arial,sans-serif;">AI</span></td>
-      <td align="left" style="${F}font-size:13px;"><a href="${a.url}" style="color:#7D898C;text-decoration:none;">${a.host}</a></td>
+      <td style="${F}font-size:15px;font-weight:700;color:#0B1013;"><span style="color:#0B7A5C;">&#9679;</span>&nbsp; بغداد المستقبل <span style="color:#0B7A5C;font-family:Arial,sans-serif;">AI</span></td>
+      <td align="left" style="${F}"><span style="display:inline-block;padding:4px 12px;border-radius:999px;background:${a.accent}2E;border:1px solid ${a.accent};font-size:12px;font-weight:700;color:${a.ink};">${AUD[a.id]}</span></td>
     </tr></table>
   </td></tr>
 
-  <tr><td class="px" style="background:#FFFFFF;padding:36px 32px 28px;${F}">
-    <div style="display:inline-block;padding:5px 14px;border:1px solid ${a.accent};background:${a.accent}2E;border-radius:999px;font-size:13px;font-weight:700;color:${a.ink};">${AUD[a.id]}</div>
-    <h1 class="h1" style="margin:16px 0 0;${F}font-size:34px;line-height:1.35;font-weight:800;color:#0B1013;">${a.hook[0]}<br><span style="color:${a.ink};">${a.hook[1]}</span></h1>
-    <p style="margin:16px 0 0;font-size:17px;line-height:1.95;color:#3D474A;">${a.scene}</p>
+  <tr><td class="px" style="padding:28px 32px 0;${F}">
+    <img src="${SITE}/images/email/${a.id}-hook.jpg" width="536" alt="${a.hook[0]} ${a.hook[1]}" style="display:block;width:100%;max-width:536px;height:auto;border-radius:16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;">
+${a.punch.map((l, i, all) => `      <tr><td style="padding:8px 14px;border-right:3px solid ${i === all.length - 1 ? a.ink : '#D9DEDF'};${F}font-size:18px;line-height:1.7;${i === all.length - 1 ? `font-weight:800;color:${a.ink};` : 'color:#2B3437;'}">${l}</td></tr>`).join('\n')}
+    </table>
   </td></tr>
 
-  <tr><td class="px" style="background:#FFFFFF;padding:34px 32px 8px;${F}">
-    <p style="margin:0;font-size:16px;line-height:1.95;color:#2B3437;">السلام عليكم [اسم المستلم]،</p>
-    <p style="margin:12px 0 0;font-size:16px;line-height:1.95;color:#2B3437;">${a.cost}</p>
-    <div style="margin-top:22px;font-size:17px;font-weight:800;color:#0B1013;">ليش الحل المعتاد ما يكفي؟</div>
-    <p style="margin:6px 0 0;font-size:16px;line-height:1.95;color:#2B3437;">${a.oldway}</p>
-    <div style="margin-top:22px;font-size:17px;font-weight:800;color:#0B1013;">الحل: ${a.name}</div>
-    <p style="margin:6px 0 0;font-size:16px;line-height:1.95;color:#2B3437;">${a.solution}</p>
-  </td></tr>
-
-  <tr><td class="px" style="background:#FFFFFF;padding:14px 32px 0;">
+  <tr><td class="px" style="padding:26px 32px 0;">
     <a href="${a.url}"><img src="${SITE}/images/email/${a.id}.jpg" width="536" alt="${a.name} — ${a.tag}" style="display:block;width:100%;max-width:536px;height:auto;border-radius:12px;"></a>
   </td></tr>
 
-  <tr><td class="px" style="background:#FFFFFF;padding:14px 32px 10px;${F}">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-${a.benefits.map(([t, d], i) => `      <tr><td width="44" valign="top" style="padding:12px 0;${i ? 'border-top:1px solid #E6EAEA;' : ''}"><div style="width:32px;height:32px;border-radius:50%;background:${a.accent}33;color:${a.ink};font:700 15px/32px Arial,sans-serif;text-align:center;">${i + 1}</div></td>
-          <td valign="top" style="padding:12px 0;${i ? 'border-top:1px solid #E6EAEA;' : ''}${F}"><div style="font-size:16px;font-weight:700;color:#0B1013;">${t}</div><div style="margin-top:2px;font-size:15px;line-height:1.8;color:#556063;">${d}</div></td></tr>`).join('\n')}
-    </table>
-  </td></tr>
-
-  <tr><td class="px" style="background:#FFFFFF;padding:20px 32px 32px;${F}">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3EEE4;border-radius:14px;">
-      <tr><td style="padding:24px;${F}">
-        <div style="font-size:19px;font-weight:800;color:#0B1013;">جرّبه قبل ما تقرر</div>
-        <div style="margin-top:6px;font-size:15px;line-height:1.8;color:#556063;">${a.offer}</div>
-        <div style="margin-top:18px;">
-          <a class="btn" href="${wa(a.wa)}" style="display:inline-block;background:#0B1013;color:#FFFFFF;font-size:16px;font-weight:800;padding:14px 30px;border-radius:999px;text-decoration:none;">ابدأ التجربة على واتساب ←</a>
-        </div>
-        <div style="margin-top:12px;font-size:13px;color:#7D898C;">يرد عليك فريق عراقي، وباللهجة العراقية. أو <a href="${a.url}" style="color:#556063;">شوف موقع ${a.name}</a>.</div>
-      </td></tr>
-    </table>
-  </td></tr>
-
-  <tr><td class="px" style="background:#FFFFFF;padding:0 32px 32px;${F}">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #E6EAEA;"><tr><td style="padding-top:22px;${F}">
-      <div style="font-size:15px;color:#556063;">مع التحية،</div>
-      <div style="margin-top:4px;font-size:16px;font-weight:700;color:#0B1013;">${SENDER.name}</div>
-      <div style="font-size:14px;color:#556063;">${SENDER.role}</div>
-      <div style="margin-top:4px;font-size:14px;color:#556063;">واتساب: <a href="${wa(a.wa)}" style="color:#0B7A5C;text-decoration:none;" dir="ltr">+964 780 668 8044</a></div>
-      <div style="margin-top:18px;padding:14px 16px;background:${a.accent}1F;border-right:3px solid ${a.ink};border-radius:8px;font-size:15px;line-height:1.85;color:#2B3437;"><b>ملاحظة:</b> ${a.ps}</div>
+  <tr><td class="px" style="padding:22px 32px 30px;${F}">
+    <p style="margin:0;font-size:19px;line-height:1.75;font-weight:700;color:#0B1013;">${a.one}</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;"><tr><td>
+      <a class="btn" href="${wa(a.wa)}" style="display:inline-block;background:#0B1013;color:#FFFFFF;font-size:17px;font-weight:800;padding:15px 32px;border-radius:999px;text-decoration:none;">جرّبه مجاناً على واتساب ←</a>
     </td></tr></table>
+    <div style="margin-top:10px;font-size:14px;color:#556063;">${a.offer}</div>
   </td></tr>
 
-  <tr><td class="px" style="background:#F3EEE4;border-radius:0 0 18px 18px;padding:22px 32px;${F}">
-    <div style="font-size:13px;line-height:1.9;color:#556063;"><b style="color:#0B1013;">${a.name}</b> منتج من <a href="${SITE}/" style="color:#0B7A5C;text-decoration:none;">بغداد المستقبل للذكاء الاصطناعي</a> — شركة تقنية عراقية منذ 2023.</div>
-    <div style="margin-top:8px;font-size:12px;line-height:1.9;color:#7D898C;">بغداد — المنصور، قرب فلكة أبو جعفر المنصور · أربيل — شارع 100<br>وصلتك هذه الرسالة للتعريف بخدماتنا. إن لم ترغب بمثلها، رد بكلمة «إلغاء» وسنحذف عنوانك.</div>
+  <tr><td class="px" style="padding:18px 32px 22px;background:#F3EEE4;border-radius:0 0 18px 18px;${F}">
+    <div style="font-size:14px;color:#2B3437;"><b>${SENDER.name}</b> · واتساب <a href="${wa(a.wa)}" style="color:#0B7A5C;text-decoration:none;white-space:nowrap;" dir="ltr">+964 780 668 8044</a><br><a href="${a.url}" style="color:#556063;">${a.host}</a></div>
+    <div style="margin-top:6px;font-size:11px;line-height:1.8;color:#7D898C;">بغداد المستقبل للذكاء الاصطناعي — بغداد، المنصور · أربيل، شارع 100. لإيقاف هذه الرسائل رد بكلمة «إلغاء».</div>
   </td></tr>
 
 </table>
@@ -119,7 +90,20 @@ img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position
 </style></head><body><div class="s"><div class="w"><div class="b"><i></i><i></i><i></i><span>${a.host}</span></div>
 <img src="../../public/images/opt/${a.img}-1280.webp"></div></div></body></html>`;
 
+// Hook card: the opening line as an image so it keeps its bold Arabic display font everywhere.
+const hookCard = a => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{width:1072px;background:#fff}
+.c{position:relative;overflow:hidden;padding:64px 64px 56px;border-radius:32px;background:linear-gradient(160deg,${a.accent}55,${a.accent}22 60%,#fff);border:3px solid ${a.accent}}
+.c:after{content:'';position:absolute;left:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:${a.accent}44}
+.q{position:relative;font:900 150px/0.8 Cairo,sans-serif;color:${a.ink};opacity:.35;height:70px}
+h1{position:relative;font:900 90px/1.3 Cairo,sans-serif;color:#0B1013;letter-spacing:-.5px}
+h1 span{display:block;color:${a.ink}}
+.n{position:relative;display:inline-block;margin-top:36px;padding:14px 30px;border-radius:999px;background:#0B1013;color:#fff;font:600 32px Cairo,sans-serif}
+</style></head><body><div class="c"><div class="q">”</div><h1>${a.hook[0]}<span>${a.hook[1]}</span></h1><div class="n">كمّل، هذا يخصك ↓</div></div></body></html>`;
+
 for (const a of APPS) {
+  writeFileSync(`${DIR}hook-${a.id}.html`, hookCard(a));
   writeFileSync(`${DIR}email-${a.id}.html`, email(a));
   writeFileSync(`${DIR}frame-${a.id}.html`, frame(a));
 }
