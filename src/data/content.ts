@@ -212,6 +212,14 @@ export type WorkItem = { id: string; name: L; category: L; desc: L; url: string;
 /** Projects built for clients (or as custom builds). Visibility and links can be overridden from /admin. */
 export const CLIENT_WORK: WorkItem[] = [
   {
+    id: 'mkstore',
+    name: { ar: 'MK STORE — متجر رجالي', en: 'MK STORE — Menswear' },
+    category: { ar: 'متجر ملابس رجالية', en: 'Menswear store' },
+    desc: { ar: 'متجر ملابس رجالية بتجربة تسوّق تفاعلية: تدخل المتجر وتتجول بين البدلات والقمصان والبناطيل.', en: 'A menswear store with an interactive experience: walk in and browse suits, shirts and trousers.' },
+    url: 'https://mk-store-brown.vercel.app/',
+    img: '/images/pf-mkstore.jpg',
+  },
+  {
     id: 'karma',
     name: { ar: 'نادي الكرمة الرياضي', en: 'Al-Karma Sport Club' },
     category: { ar: 'موقع نادٍ رياضي', en: 'Sports club website' },
