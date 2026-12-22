@@ -4,12 +4,10 @@ import { LangProvider, useLang } from './i18n';
 import Nav from './Nav';
 import Hero from './Hero';
 import Products from './Products';
-import Finder from './Finder';
-import Services from './Services';
 import Work from './Work';
 import About from './About';
 import Academy from './Academy';
-import { Contact, Footer } from './Contact';
+import { Footer } from './Contact';
 
 /** Marks <html> as the landing page so page-level CSS applies without :has(). */
 function usePageClass() {
@@ -49,12 +47,9 @@ function Page() {
       <main id="main">
         <Hero />
         <Products />
-        <Finder />
-        <Services />
         <Work />
         <About />
         <Academy />
-        <Contact />
       </main>
       <Footer />
     </>

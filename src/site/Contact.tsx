@@ -3,36 +3,20 @@ import { useLang } from './i18n';
 import { LogoMark, WhatsAppIcon } from './icons';
 import { socialIcons } from './socials';
 
-export function Contact() {
+export function Footer() {
   const { t } = useLang();
   return (
-    <section className="bf-sec bf-contact" id="contact" data-section aria-labelledby="bf-contact-title">
-      <div className="bf-wrap" data-reveal>
-        <p className="bf-eyebrow">{t({ ar: 'تواصل معنا', en: 'Contact' })}</p>
-        <h2 id="bf-contact-title">
-          <span className="bf-line">{t({ ar: 'لديك فكرة؟', en: 'Have an idea?' })}</span>
-          <span className="bf-line bf-mint">{t({ ar: 'لنحوّلها إلى منتج.', en: 'Let’s turn it into a product.' })}</span>
-        </h2>
-        <p className="bf-lead">{t({ ar: 'حدثنا عن مشروعك، ودعنا نكتشف كيف يمكن للتقنية أن تساعدك على تحقيقه.', en: 'Tell us about your project, and let’s discover how technology can help you achieve it.' })}</p>
-        <div className="bf-contact-row">
-          <a className="bf-btn bf-btn-mint bf-btn-lg" href={waLink(t({ ar: 'السلام عليكم، عندي فكرة مشروع وأحب أتكلم وياكم.', en: 'Hello, I have a project idea and would like to talk.' }))} target="_blank" rel="noopener">
-            <WhatsAppIcon />{t({ ar: 'ابدأ محادثة على واتساب', en: 'Start a WhatsApp chat' })}
-          </a>
-          <a className="bf-phone-link" href={`tel:+${CONTACT.whatsApp}`} dir="ltr">{CONTACT.whatsAppDisplay}</a>
-        </div>
-        <dl className="bf-contact-info">
+    <footer className="bf-footer" id="contact">
+      <div className="bf-wrap bf-footer-contact">
+        <a className="bf-btn bf-btn-mint" href={waLink(t({ ar: 'السلام عليكم، أحب أتكلم وياكم عن مشروع.', en: 'Hello, I would like to talk about a project.' }))} target="_blank" rel="noopener">
+          <WhatsAppIcon />{t({ ar: 'تواصل معنا على واتساب', en: 'Chat with us on WhatsApp' })}
+        </a>
+        <a className="bf-phone-link" href={`tel:+${CONTACT.whatsApp}`} dir="ltr">{CONTACT.whatsAppDisplay}</a>
+        <dl className="bf-footer-addr">
           <div><dt>{t({ ar: 'المقر', en: 'Office' })}</dt><dd>{t(CONTACT.address)}</dd></div>
           <div><dt>{t({ ar: 'الفرع', en: 'Branch' })}</dt><dd>{t(CONTACT.branch)}</dd></div>
         </dl>
       </div>
-    </section>
-  );
-}
-
-export function Footer() {
-  const { t } = useLang();
-  return (
-    <footer className="bf-footer">
       <div className="bf-wrap bf-footer-in">
         <a href="#top" className="bf-brand">
           <LogoMark /><span>{t({ ar: 'بغداد المستقبل', en: 'Baghdad Future' })} <b>AI</b></span>
