@@ -220,6 +220,14 @@ export const CLIENT_WORK: WorkItem[] = [
     img: '/images/pf-mkstore.jpg',
   },
   {
+    id: 'foryou',
+    name: { ar: 'FOR YOU — بوتيك نسائي', en: 'FOR YOU — Women’s boutique' },
+    category: { ar: 'متجر أزياء نسائية', en: 'Women’s fashion store' },
+    desc: { ar: 'متجر أزياء نسائية بتجربة تسوّق ثلاثية الأبعاد: تدخل الزبونة البوتيك، تجرّب القطع على المودل وتنسّق إطلالتها كاملة.', en: 'A women\'s boutique with a 3D shopping experience: walk in, try pieces on a model and style a complete look.' },
+    url: 'https://for-you-store-alpha.vercel.app/',
+    img: '/images/pf-foryou.jpg',
+  },
+  {
     id: 'karma',
     name: { ar: 'نادي الكرمة الرياضي', en: 'Al-Karma Sport Club' },
     category: { ar: 'موقع نادٍ رياضي', en: 'Sports club website' },
