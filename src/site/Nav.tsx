@@ -108,7 +108,7 @@ export default function Nav() {
                 <small>0{i + 1}</small>{t(n.label)}
               </a>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} style={{ animationDelay: '290ms' }}><small>06</small>{t(contact)}</a>
+            <a href="#contact" onClick={() => setOpen(false)} style={{ animationDelay: `${60 + NAV.length * 45}ms` }}><small>0{NAV.length + 1}</small>{t(contact)}</a>
           </nav>
           <div className="bf-wrap bf-menu-foot">
             <button type="button" className="bf-lang bf-lang-lg" onClick={() => { setOpen(false); switchLang(); }} lang={lang === 'ar' ? 'en' : 'ar'}>
